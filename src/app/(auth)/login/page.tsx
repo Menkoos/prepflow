@@ -121,6 +121,12 @@ export default function LoginPage() {
             <LogIn className="w-4 h-4" />
             {loading ? "Connexion..." : "Se connecter"}
           </button>
+
+          <div className="text-center">
+            <Link href="/forgot-password" className="text-xs text-gray-500 hover:text-indigo-600 hover:underline">
+              Mot de passe oublié ?
+            </Link>
+          </div>
         </form>
 
         <p className="text-center text-sm text-gray-500 mt-6">

@@ -13,6 +13,7 @@ import {
   Brain,
   LogOut,
   Crown,
+  Library,
 } from "lucide-react";
 import { useRequireAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
@@ -23,6 +24,7 @@ const NAV_ITEMS = [
   { href: "/exercises", label: "Exercices", icon: Dumbbell },
   { href: "/simulation", label: "Simulation", icon: Clock },
   { href: "/planning", label: "Plan de révision", icon: Calendar },
+  { href: "/sujets", label: "Bibliothèque", icon: Library },
   { href: "/settings", label: "Paramètres", icon: Settings },
 ];
 
