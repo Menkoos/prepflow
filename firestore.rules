@@ -1,0 +1,57 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // Profil utilisateur — lecture/écriture par le propriétaire uniquement
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+                    && request.resource.data.email == request.auth.token.email
+                    && request.resource.data.plan == 'free';
+      // Empêche un client de s'auto-promouvoir Pro/Elite — les changements de plan
+      // se font côté serveur via le webhook Stripe (Firebase Admin).
+      allow update: if isOwner(uid)
+                    && (!('plan' in request.resource.data.diff(resource.data).affectedKeys()))
+                    && (!('stripeCustomerId' in request.resource.data.diff(resource.data).affectedKeys()))
+                    && (!('stripeSubscriptionId' in request.resource.data.diff(resource.data).affectedKeys()))
+                    && (!('subscriptionStatus' in request.resource.data.diff(resource.data).affectedKeys()));
+      allow delete: if isOwner(uid);
+    }
+
+    // Sujets d'examens — lecture pour tous les authentifiés, écriture serveur uniquement
+    match /examSubjects/{docId} {
+      allow read: if isSignedIn();
+      allow write: if false; // via Firebase Admin (route /api/ai/subjects)
+    }
+
+    // Progression — appartient au user
+    match /userProgress/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // Simulations — userId obligatoire
+    match /simulations/{docId} {
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow read, update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Plans de révision — créés par /api/ai/planning (admin) mais lisibles/modifiables par l'owner
+    match /revisionPlans/{docId} {
+      allow read, update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    // Tout le reste interdit
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
