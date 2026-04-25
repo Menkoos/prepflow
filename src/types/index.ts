@@ -25,6 +25,10 @@ export interface ExamSubject {
   source: string;
   addedByAI: boolean;
   createdAt: string;
+  // Optionnels — quand renseignés, le sujet apparaît dans /sujets avec corrigé
+  statement?: string;   // Énoncé (markdown / texte brut)
+  correction?: string;  // Corrigé détaillé
+  pdfUrl?: string;      // Lien vers PDF officiel (optionnel)
 }
 
 export interface TopicAnalysis {

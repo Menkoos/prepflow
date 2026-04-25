@@ -29,7 +29,8 @@ export default function LandingPage() {
           </Link>
           <div className="hidden md:flex items-center gap-6 text-sm text-gray-600">
             <Link href="#features" className="hover:text-indigo-600 transition">Fonctionnalités</Link>
-            <Link href="#how" className="hover:text-indigo-600 transition">Comment ça marche</Link>
+            <Link href="/sujets" className="hover:text-indigo-600 transition">Sujets & corrigés</Link>
+            <Link href="/demo" className="hover:text-indigo-600 transition">Démo</Link>
             <Link href="/pricing" className="hover:text-indigo-600 transition">Tarifs</Link>
           </div>
           <div className="flex items-center gap-3">
@@ -76,7 +77,7 @@ export default function LandingPage() {
               <ArrowRight className="w-5 h-5" />
             </Link>
             <Link
-              href="#how"
+              href="/demo"
               className="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl border-2 border-gray-200 text-gray-700 font-semibold text-lg hover:border-indigo-300 transition"
             >
               Voir une démo
@@ -304,6 +305,7 @@ export default function LandingPage() {
             PrepGenius estime des probabilités basées sur l'historique des sujets. Il ne garantit pas les sujets réels des examens.
           </p>
           <div className="flex gap-4 text-sm text-gray-500">
+            <Link href="/sujets" className="hover:text-indigo-600 transition">Sujets</Link>
             <Link href="/pricing" className="hover:text-indigo-600 transition">Tarifs</Link>
             <Link href="/login" className="hover:text-indigo-600 transition">Connexion</Link>
           </div>
