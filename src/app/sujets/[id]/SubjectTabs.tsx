@@ -4,6 +4,21 @@ import { useState } from "react";
 import { FileText, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+function renderText(text: string, prefix: string) {
+  return text.split("\n").map((line, i) => {
+    const formatted = line.split(/(\*\*[^*]+\*\*)/g).map((part, j) =>
+      /^\*\*.+\*\*$/.test(part)
+        ? <strong key={j}>{part.slice(2, -2)}</strong>
+        : <span key={j}>{part}</span>
+    );
+    return (
+      <p key={`${prefix}-${i}`} className={cn("whitespace-pre-wrap", line.trim() === "" && "h-2")}>
+        {formatted}
+      </p>
+    );
+  });
+}
+
 export function SubjectTabs({
   statement,
   correction,
@@ -14,14 +29,12 @@ export function SubjectTabs({
   const [tab, setTab] = useState<"statement" | "correction">(
     statement ? "statement" : "correction"
   );
-
   const hasBoth = !!statement && !!correction;
-  const current = tab === "statement" ? statement : correction;
 
   return (
-    <div className="card p-0 overflow-hidden">
+    <div className="card p-0 overflow-hidden print-block">
       {hasBoth && (
-        <div className="flex border-b border-gray-100">
+        <div className="flex border-b border-gray-100 no-print">
           <button
             onClick={() => setTab("statement")}
             className={cn(
@@ -48,28 +61,25 @@ export function SubjectTabs({
       )}
 
       <div className="p-6 sm:p-8">
-        <div className="prose prose-sm sm:prose max-w-none text-gray-800 leading-relaxed">
-          {current?.split("\n").map((line, i) => {
-            // Mise en forme légère sans dépendance markdown
-            if (/^\*\*(.+?)\*\*$/.test(line.trim())) {
-              return (
-                <p key={i} className="font-bold text-gray-900 mt-4 mb-2">
-                  {line.trim().replace(/^\*\*|\*\*$/g, "")}
-                </p>
-              );
-            }
-            const formatted = line.split(/(\*\*[^*]+\*\*)/g).map((part, j) => {
-              if (/^\*\*.+\*\*$/.test(part)) {
-                return <strong key={j}>{part.slice(2, -2)}</strong>;
-              }
-              return <span key={j}>{part}</span>;
-            });
-            return (
-              <p key={i} className={cn("whitespace-pre-wrap", line.trim() === "" && "h-2")}>
-                {formatted}
-              </p>
-            );
-          })}
+        <div className="prose prose-sm sm:prose max-w-none text-gray-800 leading-relaxed print-section">
+          {/* Énoncé : visible quand l'onglet est actif OU à l'impression */}
+          {statement && (
+            <div className={cn(tab === "statement" ? "" : "hidden", "print:block")}>
+              <h2 className="hidden print:block font-bold mb-4 text-gray-900">Énoncé</h2>
+              {renderText(statement, "s")}
+            </div>
+          )}
+
+          {/* Saut de page entre énoncé et corrigé à l'impression */}
+          {hasBoth && <div className="hidden print:block print-page-break" />}
+
+          {/* Corrigé */}
+          {correction && (
+            <div className={cn(tab === "correction" ? "" : "hidden", "print:block")}>
+              <h2 className="hidden print:block font-bold mt-6 mb-4 text-gray-900">Corrigé</h2>
+              {renderText(correction, "c")}
+            </div>
+          )}
         </div>
       </div>
     </div>
