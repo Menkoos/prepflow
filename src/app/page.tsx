@@ -28,8 +28,8 @@ export default function LandingPage() {
             <span className="font-bold text-lg text-gray-900">PrepGenius</span>
           </Link>
           <div className="hidden md:flex items-center gap-6 text-sm text-gray-600">
-            <Link href="#features" className="hover:text-indigo-600 transition">Fonctionnalités</Link>
             <Link href="/sujets" className="hover:text-indigo-600 transition">Sujets & corrigés</Link>
+            <Link href="/cours" className="hover:text-indigo-600 transition">Mini-cours</Link>
             <Link href="/demo" className="hover:text-indigo-600 transition">Démo</Link>
             <Link href="/pricing" className="hover:text-indigo-600 transition">Tarifs</Link>
           </div>

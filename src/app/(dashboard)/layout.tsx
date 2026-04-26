@@ -16,6 +16,7 @@ import {
   Library,
   Shield,
   Camera,
+  GraduationCap,
 } from "lucide-react";
 import { useRequireAuth } from "@/hooks/useAuth";
 import { isAdminEmail } from "@/lib/admin";
@@ -27,8 +28,9 @@ const NAV_ITEMS = [
   { href: "/exercises", label: "Exercices", icon: Dumbbell },
   { href: "/simulation", label: "Simulation", icon: Clock },
   { href: "/aide-photo", label: "Aide par photo", icon: Camera },
+  { href: "/cours", label: "Mini-cours", icon: GraduationCap },
   { href: "/planning", label: "Plan de révision", icon: Calendar },
-  { href: "/sujets", label: "Bibliothèque", icon: Library },
+  { href: "/sujets", label: "Bibliothèque sujets", icon: Library },
   { href: "/settings", label: "Paramètres", icon: Settings },
 ];
 

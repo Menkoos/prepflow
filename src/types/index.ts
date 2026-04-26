@@ -108,6 +108,23 @@ export interface UserProgress {
   weeklyData: { day: string; exercises: number; score: number }[];
 }
 
+export interface MiniCourse {
+  id: string;
+  examType: string;
+  subject: string;
+  topic: string;
+  level: "facile" | "moyen" | "difficile";
+  // Sections du cours — toutes en texte (markdown léger : ** pour gras, sauts de ligne)
+  intro: string;          // Présentation du concept en 2-3 lignes
+  aRetenir: string[];     // Liste des points clés à retenir
+  formules: string[];     // Formules importantes
+  methode: string;        // Méthode étape par étape
+  piegesClassiques: string[]; // Pièges à éviter
+  exempleType: string;    // Un exemple résolu
+  createdAt: string;
+  createdBy?: string;     // uid de l'auteur (admin ou user Pro)
+}
+
 export interface PricingPlan {
   id: UserPlan;
   name: string;
