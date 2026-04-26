@@ -13,7 +13,10 @@ export const metadata = {
 };
 
 export default async function SujetsPage() {
-  const subjects = await getAllSubjects();
+  const all = await getAllSubjects();
+  // Public : on ne montre que les sujets avec énoncé + corrigé.
+  // Les autres restent en base pour l'analyse de probabilités sur /exams.
+  const subjects = all.filter((s) => s.statement && s.correction);
 
   return (
     <div className="min-h-screen bg-gray-50">

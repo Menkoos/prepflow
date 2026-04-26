@@ -14,8 +14,10 @@ import {
   LogOut,
   Crown,
   Library,
+  Shield,
 } from "lucide-react";
 import { useRequireAuth } from "@/hooks/useAuth";
+import { isAdminEmail } from "@/lib/admin";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
@@ -80,6 +82,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </nav>
 
         <div className="p-4 border-t border-gray-100 space-y-2">
+          {isAdminEmail(user?.email) && (
+            <Link
+              href="/admin"
+              className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-gray-900 text-white text-sm font-semibold hover:bg-gray-800 transition"
+            >
+              <Shield className="w-4 h-4" />
+              Espace admin
+            </Link>
+          )}
           {profile?.plan === "free" && (
             <Link
               href="/pricing"
