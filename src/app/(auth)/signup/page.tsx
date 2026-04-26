@@ -29,7 +29,7 @@ export default function SignupPage() {
     setLoading(true);
     try {
       await signup(email, password, name);
-      toast.success("Compte créé ! Bienvenue sur PrepGenius 🎉");
+      toast.success("Compte créé ! Bienvenue sur PrepFlow 🎉");
       router.push("/dashboard");
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "";

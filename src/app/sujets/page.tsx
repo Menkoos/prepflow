@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export const metadata = {
-  title: "Sujets de concours et corrigés — PrepGenius",
+  title: "Sujets de concours et corrigés — PrepFlow",
   description:
     "Répertoire libre de sujets passés (BAC, BTS, Sciences Po, PASS, CPGE) avec énoncés et corrigés détaillés.",
 };
@@ -26,7 +26,7 @@ export default async function SujetsPage() {
             <div className="w-8 h-8 rounded-lg gradient-bg flex items-center justify-center">
               <Brain className="w-5 h-5 text-white" />
             </div>
-            <span className="font-bold text-gray-900">PrepGenius</span>
+            <span className="font-bold text-gray-900">PrepFlow</span>
           </Link>
           <Link href="/" className="text-sm text-gray-500 flex items-center gap-1">
             <ArrowLeft className="w-4 h-4" /> Accueil

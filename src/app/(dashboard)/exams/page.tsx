@@ -121,7 +121,7 @@ export default function ExamsPage() {
       <div className="flex items-start gap-3 p-4 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-800">
         <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
         <p>
-          PrepGenius <strong>estime des probabilités</strong> basées sur l'analyse des années passées.
+          PrepFlow <strong>estime des probabilités</strong> basées sur l'analyse des années passées.
           Il ne peut pas prédire les sujets exacts. Utilise ces données pour <strong>optimiser tes révisions</strong>, pas pour ne réviser que ces thèmes.
         </p>
       </div>

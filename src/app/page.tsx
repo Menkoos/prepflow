@@ -25,7 +25,7 @@ export default function LandingPage() {
             <div className="w-8 h-8 rounded-lg gradient-bg flex items-center justify-center">
               <Brain className="w-5 h-5 text-white" />
             </div>
-            <span className="font-bold text-lg text-gray-900">PrepGenius</span>
+            <span className="font-bold text-lg text-gray-900">PrepFlow</span>
           </Link>
           <div className="hidden md:flex items-center gap-6 text-sm text-gray-600">
             <Link href="/sujets" className="hover:text-indigo-600 transition">Sujets & corrigés</Link>
@@ -64,7 +64,7 @@ export default function LandingPage() {
             de tes concours
           </h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-8 leading-relaxed">
-            PrepGenius analyse <strong>10 ans de sujets passés</strong>, identifie les thèmes les plus
+            PrepFlow analyse <strong>10 ans de sujets passés</strong>, identifie les thèmes les plus
             probables et génère des exercices personnalisés — pour que tu révises{" "}
             <strong>intelligemment, pas plus longtemps.</strong>
           </p>
@@ -138,7 +138,7 @@ export default function LandingPage() {
                 step: "01",
                 icon: Target,
                 title: "Choisis ton concours",
-                desc: "Sélectionne l'examen que tu prépares. PrepGenius charge automatiquement l'historique des sujets passés via l'IA.",
+                desc: "Sélectionne l'examen que tu prépares. PrepFlow charge automatiquement l'historique des sujets passés via l'IA.",
                 color: "bg-indigo-50 text-indigo-600",
               },
               {
@@ -200,10 +200,10 @@ export default function LandingPage() {
       <section className="py-24 px-4">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-4xl font-extrabold text-center text-gray-900 mb-4">
-            Ils ont réussi avec PrepGenius
+            Ils ont réussi avec PrepFlow
           </h2>
           <p className="text-center text-gray-500 mb-16">
-            <strong>Avertissement :</strong> PrepGenius estime les probabilités — il ne prédit pas les sujets exacts.
+            <strong>Avertissement :</strong> PrepFlow estime les probabilités — il ne prédit pas les sujets exacts.
           </p>
           <div className="grid md:grid-cols-3 gap-6">
             {TESTIMONIALS.map((t) => (
@@ -299,10 +299,10 @@ export default function LandingPage() {
             <div className="w-7 h-7 rounded-lg gradient-bg flex items-center justify-center">
               <Brain className="w-4 h-4 text-white" />
             </div>
-            <span className="font-bold text-gray-900">PrepGenius</span>
+            <span className="font-bold text-gray-900">PrepFlow</span>
           </div>
           <p className="text-sm text-gray-400 text-center">
-            PrepGenius estime des probabilités basées sur l'historique des sujets. Il ne garantit pas les sujets réels des examens.
+            PrepFlow estime des probabilités basées sur l'historique des sujets. Il ne garantit pas les sujets réels des examens.
           </p>
           <div className="flex gap-4 text-sm text-gray-500">
             <Link href="/sujets" className="hover:text-indigo-600 transition">Sujets</Link>
@@ -359,7 +359,7 @@ const TESTIMONIALS = [
     name: "Sarah M.",
     exam: "BAC Terminale S - Mention TB",
     quote:
-      "Les intégrales sont tombées en 2024 alors que PrepGenius les donnait à 82% de probabilité. Coïncidence ou pas, j'étais parfaitement préparée !",
+      "Les intégrales sont tombées en 2024 alors que PrepFlow les donnait à 82% de probabilité. Coïncidence ou pas, j'étais parfaitement préparée !",
   },
   {
     name: "Thomas K.",

@@ -9,7 +9,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <div className="w-8 h-8 rounded-lg gradient-bg flex items-center justify-center">
             <Brain className="w-5 h-5 text-white" />
           </div>
-          <span className="font-bold text-lg text-gray-900">PrepGenius</span>
+          <span className="font-bold text-lg text-gray-900">PrepFlow</span>
         </Link>
       </header>
       <main className="flex-1 flex items-center justify-center px-4 py-12">

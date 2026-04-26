@@ -10,9 +10,9 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: { id: string } }) {
   const s = await getSubject(params.id);
-  if (!s) return { title: "Sujet introuvable — PrepGenius" };
+  if (!s) return { title: "Sujet introuvable — PrepFlow" };
   return {
-    title: `${s.subject} (${s.year}) — ${s.examType} | PrepGenius`,
+    title: `${s.subject} (${s.year}) — ${s.examType} | PrepFlow`,
     description: `Énoncé et corrigé du sujet ${s.subject} (${s.year}) — ${s.examType}.`,
   };
 }
@@ -31,7 +31,7 @@ export default async function SubjectPage({ params }: { params: { id: string } }
             <div className="w-8 h-8 rounded-lg gradient-bg flex items-center justify-center">
               <Brain className="w-5 h-5 text-white" />
             </div>
-            <span className="font-bold text-gray-900">PrepGenius</span>
+            <span className="font-bold text-gray-900">PrepFlow</span>
           </Link>
           <Link href="/sujets" className="text-sm text-gray-500 flex items-center gap-1">
             <ArrowLeft className="w-4 h-4" /> Tous les sujets

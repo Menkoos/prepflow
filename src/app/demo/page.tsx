@@ -98,7 +98,7 @@ export default function DemoPage() {
             <div className="w-8 h-8 rounded-lg gradient-bg flex items-center justify-center">
               <Brain className="w-5 h-5 text-white" />
             </div>
-            <span className="font-bold text-gray-900">PrepGenius</span>
+            <span className="font-bold text-gray-900">PrepFlow</span>
           </Link>
           <Link href="/" className="text-sm text-gray-500 flex items-center gap-1">
             <ArrowLeft className="w-4 h-4" /> Accueil
@@ -123,7 +123,7 @@ export default function DemoPage() {
         <div className="flex items-start gap-3 p-4 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-800">
           <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
           <p>
-            PrepGenius <strong>estime des probabilités</strong> basées sur l'historique. Ce n'est pas une prédiction du sujet exact.
+            PrepFlow <strong>estime des probabilités</strong> basées sur l'historique. Ce n'est pas une prédiction du sujet exact.
           </p>
         </div>
 

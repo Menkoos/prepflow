@@ -1,8 +1,8 @@
-# PrepGenius
+# PrepFlow
 
 SaaS d'aide aux révisions étudiantes propulsé par Claude (Anthropic). Analyse les sujets passés des examens (BAC, BTS, Sciences Po, PASS, CPGE, concours), estime la probabilité d'apparition des thèmes, génère exercices et plans de révision personnalisés.
 
-> ⚠️ PrepGenius **estime** des probabilités à partir de l'historique. Il ne **prédit** pas les sujets exacts.
+> ⚠️ PrepFlow **estime** des probabilités à partir de l'historique. Il ne **prédit** pas les sujets exacts.
 
 ## Stack
 
@@ -45,7 +45,7 @@ cp .env.local.example .env.local
 
 #### Stripe
 1. Crée un compte sur [Stripe](https://dashboard.stripe.com/).
-2. Crée 2 produits + prix mensuels récurrents : "PrepGenius Pro" (9.99€) et "PrepGenius Elite" (19.99€).
+2. Crée 2 produits + prix mensuels récurrents : "PrepFlow Pro" (9.99€) et "PrepFlow Elite" (19.99€).
 3. Récupère les `price_*` ID → `STRIPE_PRICE_PRO_MONTHLY` et `STRIPE_PRICE_ELITE_MONTHLY`.
 4. Récupère `STRIPE_SECRET_KEY` et `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`.
 5. Configure le webhook : URL `https://TON_DOMAINE/api/stripe/webhook`, évènements `checkout.session.completed`, `customer.subscription.*`. Récupère `STRIPE_WEBHOOK_SECRET`.
@@ -110,4 +110,4 @@ Ouvre [http://localhost:3000](http://localhost:3000).
 
 ## Disclaimer
 
-PrepGenius est un outil d'**aide à la révision**. Les probabilités calculées reposent sur la fréquence et la récurrence des thèmes dans l'historique. Elles n'engagent pas l'examinateur. Révise toujours l'ensemble du programme.
+PrepFlow est un outil d'**aide à la révision**. Les probabilités calculées reposent sur la fréquence et la récurrence des thèmes dans l'historique. Elles n'engagent pas l'examinateur. Révise toujours l'ensemble du programme.

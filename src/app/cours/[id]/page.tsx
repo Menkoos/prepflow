@@ -10,9 +10,9 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: { id: string } }) {
   const c = await getCourse(params.id);
-  if (!c) return { title: "Mini-cours introuvable — PrepGenius" };
+  if (!c) return { title: "Mini-cours introuvable — PrepFlow" };
   return {
-    title: `${c.topic} — Mini-cours ${c.subject} | PrepGenius`,
+    title: `${c.topic} — Mini-cours ${c.subject} | PrepFlow`,
     description: c.intro || `Fiche de révision sur ${c.topic} (${c.examType}).`,
   };
 }
@@ -29,7 +29,7 @@ export default async function CoursePage({ params }: { params: { id: string } })
             <div className="w-8 h-8 rounded-lg gradient-bg flex items-center justify-center">
               <Brain className="w-5 h-5 text-white" />
             </div>
-            <span className="font-bold text-gray-900">PrepGenius</span>
+            <span className="font-bold text-gray-900">PrepFlow</span>
           </Link>
           <Link href="/cours" className="text-sm text-gray-500 flex items-center gap-1">
             <ArrowLeft className="w-4 h-4" /> Tous les cours
