@@ -5,7 +5,6 @@ import {
   BookOpen,
   Clock,
   CheckCircle,
-  Star,
   Zap,
   Target,
   ArrowRight,
@@ -84,20 +83,6 @@ export default function LandingPage() {
             </Link>
           </div>
           <p className="text-sm text-gray-400">Gratuit pour commencer · Sans carte bancaire</p>
-        </div>
-
-        {/* Stats bar */}
-        <div className="max-w-3xl mx-auto mt-16 grid grid-cols-3 gap-8">
-          {[
-            { value: "10 ans", label: "de sujets analysés" },
-            { value: "+87%", label: "de réussite en moyenne" },
-            { value: "2 400+", label: "étudiants inscrits" },
-          ].map((stat) => (
-            <div key={stat.label} className="text-center">
-              <div className="text-3xl font-extrabold gradient-text">{stat.value}</div>
-              <div className="text-sm text-gray-500 mt-1">{stat.label}</div>
-            </div>
-          ))}
         </div>
       </section>
 
@@ -196,39 +181,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
-      <section className="py-24 px-4">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-4xl font-extrabold text-center text-gray-900 mb-4">
-            Ils ont réussi avec PrepFlow
-          </h2>
-          <p className="text-center text-gray-500 mb-16">
-            <strong>Avertissement :</strong> PrepFlow estime les probabilités — il ne prédit pas les sujets exacts.
-          </p>
-          <div className="grid md:grid-cols-3 gap-6">
-            {TESTIMONIALS.map((t) => (
-              <div key={t.name} className="card">
-                <div className="flex gap-1 mb-3">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                  ))}
-                </div>
-                <p className="text-gray-700 text-sm leading-relaxed mb-4">&ldquo;{t.quote}&rdquo;</p>
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full gradient-bg flex items-center justify-center text-white text-xs font-bold">
-                    {t.name[0]}
-                  </div>
-                  <div>
-                    <div className="font-semibold text-sm text-gray-900">{t.name}</div>
-                    <div className="text-xs text-gray-400">{t.exam}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* PRICING PREVIEW */}
       <section className="py-24 px-4 bg-gray-50">
         <div className="max-w-3xl mx-auto text-center">
@@ -278,8 +230,7 @@ export default function LandingPage() {
               Commence à réviser intelligemment
             </h2>
             <p className="text-indigo-100 text-lg mb-8">
-              Rejoins 2 400+ étudiants qui optimisent leurs révisions avec l'IA.
-              Gratuit, sans carte bancaire.
+              Optimise tes révisions avec l'IA. Gratuit, sans carte bancaire.
             </p>
             <Link
               href="/signup"
@@ -351,26 +302,5 @@ const FEATURES = [
     title: "Sujets mis à jour par IA",
     desc: "L'IA ajoute automatiquement les sujets des nouvelles années dès qu'ils sont disponibles.",
     color: "bg-blue-50 text-blue-600",
-  },
-];
-
-const TESTIMONIALS = [
-  {
-    name: "Sarah M.",
-    exam: "BAC Terminale S - Mention TB",
-    quote:
-      "Les intégrales sont tombées en 2024 alors que PrepFlow les donnait à 82% de probabilité. Coïncidence ou pas, j'étais parfaitement préparée !",
-  },
-  {
-    name: "Thomas K.",
-    exam: "Sciences Po Paris - Admis",
-    quote:
-      "J'ai révisé les thèmes signalés en priorité pendant 3 semaines. 80% des sujets traités dans l'épreuve de culture générale correspondaient aux recommandations.",
-  },
-  {
-    name: "Amélie D.",
-    exam: "BTS Comptabilité - Major de promo",
-    quote:
-      "Le plan de révision de 30 jours est incroyable. Fini les révisions au hasard — je savais exactement quoi faire chaque jour.",
   },
 ];
